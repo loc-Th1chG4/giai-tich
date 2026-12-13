@@ -59,7 +59,7 @@ ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
 <script>
 const R=String.raw;
 /* ===== NGÂN HÀNG TRẮC NGHIỆM =====  q(chương, chủ đề, đề, "A ¦ B ¦ C ¦ D", đáp án(0-3), lời giải) */
-const Q=[];const q=(c,t,s,o,a,e)=>Q.push({c,t,s,o:o.split(' ¦ '),a,e});
+const Q=[];const fx=x=>x.replace(/<(?!\/?(?:b|br|i|div|span)\b)(?=[a-zA-Z])/g,'&lt;');const q=(c,t,s,o,a,e)=>Q.push({c,t,s:fx(s),o:o.split(' ¦ ').map(fx),a,e:fx(e)});
 
 /* --- Chương 1 (bổ sung) --- */
 q(1,'Số phức',R`Tính $(1+i)^8$.`,R`$16$ ¦ $8$ ¦ $-16$ ¦ $256$`,0,R`$(1+i)^2=2i\Rightarrow (1+i)^8=(2i)^4=16\,i^4=16$. <br><b>Mẹo:</b> luôn gom $(1\pm i)^2=\pm2i$.`);
@@ -104,11 +104,11 @@ q(3,'Hàm ẩn',R`$xe^y-y+1=0$. Tính $y'$.`,R`$(x+1)e^y$ ¦ $e^y$ ¦ $0$ ¦ $\d
 q(3,'Hàm ẩn',R`$x^3+\ln y-x^2e^y=0$. Tính $y'(0)$.`,R`$1$ ¦ $0$ ¦ $2$ ¦ $3$`,1,R`$x=0\Rightarrow\ln y=0\Rightarrow y=1$. Đạo hàm: $3x^2+\frac{y'}y-2xe^y-x^2e^yy'=0$. Thay $x=0,y=1$: $y'=0$. <b>Mẹo:</b> tìm $y(x_0)$ trước.`);
 q(3,'Hàm ẩn',R`$\tan y=xy$. Tính $y'$.`,R`$\dfrac{y\cos^2y}{1-x\cos^2y}$ ¦ $\dfrac{y\cos^2y}{1+x\cos^2y}$ ¦ $\dfrac{y\cos^2y}{\cos^2y-x}$ ¦ $\dfrac{y\cos^2y}{\cos^2y+x}$`,0,R`$\frac{y'}{\cos^2y}=y+xy'\Rightarrow y'\left(\frac1{\cos^2y}-x\right)=y\Rightarrow y'=\frac{y\cos^2y}{1-x\cos^2y}$.`);
 q(3,'Hàm ẩn',R`$e^y=1+x+xy$. Tính $y'(0)$.`,R`$0$ ¦ $2$ ¦ $3$ ¦ $1$`,3,R`$x=0\Rightarrow e^y=1\Rightarrow y=0$. $e^yy'=1+y+xy'$. Thay: $y'=1+0=1$.`);
-q(3,'Tham số',R`$x=\cos t,\ y=\sin^2t$ ($0<t<\pi$). Tính $y'(x)$.`,R`$2\sin t$ ¦ $2\sin t\cos t$ ¦ $-2x$ ¦ $2x$`,2,R`$y'_x=\frac{y'_t}{x'_t}=\frac{2\sin t\cos t}{-\sin t}=-2\cos t=-2x$.`);
+q(3,'Tham số',R`$x=\cos t,\ y=\sin^2t$ với $0<t<\pi$. Tính $y'(x)$.`,R`$2\sin t$ ¦ $2\sin t\cos t$ ¦ $-2x$ ¦ $2x$`,2,R`$y'_x=\frac{y'_t}{x'_t}=\frac{2\sin t\cos t}{-\sin t}=-2\cos t=-2x$.`);
 q(3,'Tham số',R`$x=\arctan t,\ y=\frac{t^2}2$. Tính $y'(\pi/3)$.`,R`$4\sqrt3$ ¦ $2\sqrt3$ ¦ $3\sqrt3$ ¦ $0$`,0,R`$x'_t=\frac1{1+t^2}$, $y'_t=t$ nên $y'_x=t(1+t^2)$. $x=\frac\pi3\Rightarrow t=\sqrt3$: $\sqrt3\cdot4$.`);
 q(3,'Tham số',R`$x=\arctan t,\ y=\ln t$ ($t>0$). Tính $y'(x)$.`,R`$-\dfrac{1+t^2}t$ ¦ $\dfrac t{1+t^2}$ ¦ $\dfrac{1+t^2}t$ ¦ $-\dfrac t{1+t^2}$`,2,R`$y'_x=\dfrac{1/t}{1/(1+t^2)}=\dfrac{1+t^2}{t}$.`);
 q(3,'Tham số',R`Cùng hệ trên. Tính $y'(\pi/4)$.`,R`$1$ ¦ $2$ ¦ $3$ ¦ $4$`,1,R`$x=\frac\pi4\Rightarrow t=1$. $y'=\frac{1+1}{1}=2$.`);
-q(3,'Đạo hàm cấp 2 tham số',R`$x=\sin t,\ y=\cos^2t$ ($0<t<\frac\pi2$). Tính $y''(x)$.`,R`$2$ ¦ $-\sin2t$ ¦ $\sin2t$ ¦ $-2$`,3,R`Nhanh: $y=1-\sin^2t=1-x^2\Rightarrow y''=-2$. <b>Mẹo:</b> nếu khử được $t$ thì khử luôn! Cách chuẩn: $y''=\frac{(y'_x)'_t}{x'_t}$.`);
+q(3,'Đạo hàm cấp 2 tham số',R`$x=\sin t,\ y=\cos^2t$ với $0<t<\frac\pi2$. Tính $y''(x)$.`,R`$2$ ¦ $-\sin2t$ ¦ $\sin2t$ ¦ $-2$`,3,R`Nhanh: $y=1-\sin^2t=1-x^2\Rightarrow y''=-2$. <b>Mẹo:</b> nếu khử được $t$ thì khử luôn! Cách chuẩn: $y''=\frac{(y'_x)'_t}{x'_t}$.`);
 q(3,'Đạo hàm cấp 2 tham số',R`$x=\ln t,\ y=t^3$ ($t>0$). Tính $y''(1)$ (tại $x=1$).`,R`$9e^2$ ¦ $9e^3$ ¦ $9e^4$ ¦ $9e$`,1,R`$y=e^{3x}\Rightarrow y''=9e^{3x}$. $x=1\Rightarrow9e^3$. (Cách chuẩn: $y'_x=3t^3$, $y''=\frac{9t^2}{1/t}=9t^3$, $t=e$.)`);
 q(3,'Vi phân',R`Vi phân cấp 1 của $y=(3x)^x$, $x>0$.`,R`$(3x)^x(\ln3x+1)dx$ ¦ $(\ln3x+1)dx$ ¦ $(3x)^x(\ln3x+3)dx$ ¦ $(\ln3x+3)dx$`,0,R`$y=e^{x\ln3x}\Rightarrow y'=y(\ln3x+x\cdot\frac1x)=y(\ln3x+1)$. $dy=y'dx$.`);
 q(3,'Vi phân',R`Vi phân cấp 1 của $y=\arctan\dfrac3{\ln x}$.`,R`$\dfrac3{x(1+\ln^2x)}dx$ ¦ $\dfrac1{x(9+\ln^2x)}dx$ ¦ $-\dfrac3{x(9+\ln x)}dx$ ¦ $-\dfrac3{x(9+\ln^2x)}dx$`,3,R`$y'=\frac1{1+9/\ln^2x}\cdot\frac{-3}{x\ln^2x}=\frac{-3}{x(\ln^2x+9)}$.`);
@@ -160,8 +160,80 @@ q(4,'Tham số hội tụ',R`$\displaystyle\int_0^1\frac{\alpha+\sin x}{x\sqrt x
 q(4,'Ứng dụng tích phân',R`Độ dài cung astroid $x=a\cos^3t,\ y=a\sin^3t$, $0\le t\le\frac\pi2$.`,R`$\frac{3a}2$ ¦ $\frac{3a}4$ ¦ $\frac{9a}2$ ¦ $\frac{6a}5$`,0,R`$x'^2+y'^2=9a^2\sin^2t\cos^2t$, $\sqrt{\cdot}=3a\sin t\cos t$. $\int_0^{\pi/2}3a\sin t\cos t\,dt=\frac{3a}2$.`);
 q(4,'Ứng dụng tích phân',R`Diện tích giới hạn bởi $y=x^2$ và $y=x$.`,R`$\frac12$ ¦ $\frac13$ ¦ $\frac16$ ¦ $1$`,2,R`Giao điểm $x=0,1$. $\int_0^1(x-x^2)dx=\frac12-\frac13=\frac16$. <b>Casio:</b> gõ thẳng tích phân.`);
 
+/* ===== MẸO BẤM MÁY THEO TỪNG CÂU ===== */
+const cm=(k,x)=>{const z=Q.filter(a=>a.s.includes(k));if(z.length!==1)console.warn('cm key',z.length,k);else z[0].m=x};
+cm(R`Tính $(1+i)^8$`,R`MENU → Số phức (Complex), gõ <b>(1+i)^8</b> rồi <b>=</b> → 16.`);
+cm(R`\dfrac{1+i}{1-i}`,R`Chế độ Số phức, gõ <b>(1+i)÷(1−i)</b> → <b>i</b>.`);
+cm(R`\left(1+\dfrac3n\right)^n`,R`Gõ <b>(1+3÷X)^X</b>, CALC <b>X=1000000</b> → 20,0855; so với <b>e^3</b> = 20,0855.`);
+cm(R`\left(\frac{x-1}{x^2-1}\right)^{x+1}`,R`Gõ <b>((X−1)÷(X²−1))^(X+1)</b>, CALC <b>X=0,000001</b> → 1.`);
+cm(R`\lim_{x\to0^+}\dfrac1{1+e^{1/x}}`,R`Gõ <b>1÷(1+e^(1÷X))</b>. CALC <b>X=0,01</b> → 0; CALC <b>X=−0,01</b> → 1. <b>Đừng</b> dùng X=10⁻⁶: e^(10⁶) tràn máy (Math ERROR).`);
+cm(R`\dfrac1{1+2^{1/x}}`,R`Radian. Gõ <b>1÷(1+2^(1÷X))+sin(X)÷X</b>. CALC <b>X=0,01</b> → 1 (phải); <b>X=−0,01</b> → 2 (trái).`);
+cm(R`\dfrac{1+2^x}{2+3^x}`,R`Gõ <b>(1+2^X)÷(2+3^X)+sin(X)÷X</b>. CALC <b>X=100</b> → ≈0; <b>X=−100</b> → ≈0,495 ≈ 1/2. (Dùng X=±100, vì 3^X với X lớn hơn sẽ tràn máy.)`);
+cm(R`\dfrac{1+7^x}{2+5^x}`,R`Gõ <b>(1+7^X)÷(2+5^X)+X·sin(1÷X)</b>. CALC <b>X=100</b> → số rất lớn (+∞); <b>X=−100</b> → ≈1,5.`);
+cm(R`1+e^{1/x}+x\arctan`,R`Radian. Gõ <b>1+e^(1÷X)+X·tan⁻¹(1÷X)</b>. CALC <b>X=0,01</b> → rất lớn (+∞); <b>X=−0,01</b> → ≈1.`);
+cm(R`x-\sqrt{x^2-2x}`,R`Gõ <b>X−√(X²−2X)</b>. CALC <b>X=1000000</b> → ≈1; CALC <b>X=−1000000</b> → ≈ −2×10⁶ (→ −∞).`);
+cm(R`\sqrt[3]{1-x^3}+x`,R`Gõ <b>∛(1−X³)+X</b> (∛ là SHIFT + phím ^ hoặc SHIFT + ∛). CALC <b>X=1000</b> → 3,3×10⁻⁷ ≈ 0.`);
+cm(R`\sqrt[3]{x^3+3x^2}-\sqrt{x^2-2x}`,R`Gõ <b>∛(X³+3X²)−√(X²−2X)</b>, CALC <b>X=100000</b> → ≈2,0000.`);
+cm(R`\frac{\sqrt{1+x}-\sqrt{1-x}}{\sqrt[3]{1+x}`,R`Gõ <b>(√(1+X)−√(1−X))÷(∛(1+X)−∛(1−X))</b>, CALC <b>X=0,0001</b> → 1,5.`);
+cm(R`\frac{x^2-2x+1}{x^2+4x+5}`,R`Gõ <b>((X²−2X+1)÷(X²+4X+5))^X</b>, CALC <b>X=1000000</b> → 0,002478. So với <b>e^(−6)</b> = 0,002478.`);
+cm(R`(1+\sin x)^{1/x}`,R`Radian. Gõ <b>(1+sin(X))^(1÷X)</b>, CALC <b>X=0,001</b> → 2,7169 ≈ e (2,7183).`);
+cm(R`(\cos x)^{\cot^2x}`,R`Radian. Gõ <b>cos(X)^(1÷tan(X)²)</b>, CALC <b>X=0,001</b> → 0,6065. So với <b>1÷√e</b> = 0,6065.`);
+cm(R`(\cos x+\sin x)^{\cot x}`,R`Radian. Gõ <b>(cos(X)+sin(X))^(1÷tan(X))</b>, CALC <b>X=0,001</b> → 2,7183 = e.`);
+cm(R`\frac{\ln(1+\tan^4x)}`,R`Radian. Gõ <b>ln(1+tan(X)^4)÷(X²·sin(X)²)</b>, CALC <b>X=0,01</b> → 1. (Đừng dùng X nhỏ hơn 0,001: 1+10⁻¹² mất chữ số.)`);
+cm(R`\frac{5^x-4^x}`,R`Gõ <b>(5^X−4^X)÷(X²+X)</b>, CALC <b>X=0,00001</b> → 0,2231. So với <b>ln(5÷4)</b> = 0,2231.`);
+cm(R`\frac{\ln(m+e^x)}x`,R`Chọn m=3: gõ <b>ln(3+e^X)÷X</b>, CALC <b>X=100</b> → 1,0 (cho thấy kết quả không phụ thuộc m).`);
+cm(R`\frac{x-\sin5x+\sin^2x}`,R`Radian. Gõ <b>(X−sin(5X)+sin(X)²)÷(4X+sin⁻¹(X)²+X²)</b>, CALC <b>X=0,0001</b> → −1.`);
+cm(R`1-\cos x+\ln(1+\tan^22x)`,R`Radian. Gõ <b>(1−cos(X)+ln(1+tan(2X)²)+2sin⁻¹(X))÷X</b>, CALC <b>X=0,0001</b> → 2: vậy f ~ 2x.`);
+cm(R`y=\dfrac{t^2}2$. Khi`,R`Gõ <b>(tan(X)²÷2)÷(X²÷2)</b>, CALC <b>X=0,01</b> → 1: vậy y ~ x²/2.`);
+cm(R`\frac{\cos x}{x}&x\ne0`,R`Gõ <b>cos(X)÷X</b>, CALC <b>X=0,0001</b> → 10000; <b>X=0,000001</b> → 10⁶: tăng vô hạn nên không hữu hạn → không có m.`);
+cm(R`\sin(\pi-\pi x)`,R`Radian. Nhánh trái: gõ <b>sin(π−πX)÷(X²−1)</b>, CALC <b>X=0,999999</b> → −1,5708 (= −π/2). Nhánh phải f(1)=(4+m)/2. Giải: m = 2·(−π/2) − 4 → bấm <b>−π−4</b> = −7,1416, so với đáp án.`);
+cm(R`x\sin x+2\tan^2x`,R`Radian. Gõ <b>(X·sin(X)+2tan(X)²)÷X²</b>, CALC <b>X=−0,001</b> → 3. Rồi 3 = 1+2m → m=1.`);
+cm(R`\sqrt{2x+1}-\cos x`,R`Radian. Gõ <b>(√(2X+1)−cos(X))÷X</b>, CALC <b>X=0,0001</b> → 1 = m.`);
+cm(R`y=\ln(x^2+e)`,R`Gõ đạo hàm tại điểm: <b>SHIFT ∫ → d/dx(ln(X²+e), 0)</b> → 0 (hệ số góc). y(0)=ln e=1 ⇒ y=1.`);
+cm(R`f(x)=\dfrac{e^x}{\sin x}`,R`Radian. Tính <b>d/dx(e^X÷sin(X), 1)</b> ≈ 1,156 (= e(sin1−cos1)/sin²1). Rồi CALC từng đáp án tại <b>X=1</b>: đáp án nào ra đúng số đó là đúng.`);
+cm(R`f(x)=(1+x)^x`,R`Tính <b>d/dx((1+X)^X, 1)</b> ≈ 2,386. Rồi CALC từng đáp án tại X=1, chọn đáp án khớp. (Đáp án có thừa số (1+x)^x phải khớp với số này.)`);
+cm(R`$y=e^{-3x}$`,R`Máy không có đạo hàm cấp n. <b>Mẹo thay n:</b> thay n=1 vào mỗi đáp án rồi so với y' = −3e^(−3x). Chỉ có (−3)^n e^(−3x) cho −3e^(−3x).`);
+cm(R`f(x)=\ln|x+2|`,R`<b>Mẹo thay n=1:</b> f' = 1/(x+2). Thay n=1 vào từng đáp án: chỉ (−1)^(n−1)(n−1)!/(x+2)^n cho đúng 1/(x+2).`);
+cm(R`f(x)=\ln|x^2-3x+2|`,R`<b>Mẹo thay n=1:</b> f' = 1/(x−1) + 1/(x−2). Chỉ đáp án có (−1)^(n−1)(n−1)! và dấu + cho đúng.`);
+cm(R`y=\sin3x+\cos4x`,R`Máy không tính cấp 13. Dùng chu kỳ 4: 13 chia 4 dư 1, nên y⁽¹³⁾(0) có cùng dạng với y′(0) sau khi thêm lũy thừa: sin3x cho 3¹³·cos0 = 3¹³; cos4x cho −4¹³·sin0 = 0. Bấm <b>3^13</b> = 1594323 để so với đáp án.`);
+cm(R`x=\arctan t,\ y=\frac{t^2}2$. Tính $y'(\pi/3)$`,R`Radian. t = tan(π/3): bấm <b>tan(π÷3)</b> = √3. Rồi bấm <b>Ans×(1+Ans²)</b> = 6,9282. So với 4√3 = <b>4√3</b> = 6,9282.`);
+cm(R`y'(\pi/4)`,R`t=tan(π/4)=1, y' = (1+t²)/t: bấm <b>(1+1²)÷1</b> = 2.`);
+cm(R`x=\ln t,\ y=t^3$`,R`x=1 ⇒ t=e. y''=9t³: bấm <b>9×e^3</b> = 180,77, so với đáp án.`);
+cm(R`y=(3x)^x`,R`Tính <b>d/dx((3X)^X, 1)</b> = 6,2958. Rồi CALC đáp án <b>(3X)^X(ln(3X)+1)</b> tại X=1 = 3×(ln3+1) = 6,2958 ✓.`);
+cm(R`\arctan\dfrac3{\ln x}`,R`Radian. Tính <b>d/dx(tan⁻¹(3÷ln(X)), 2)</b>, rồi CALC từng đáp án tại X=2 (đáp án đúng có dấu − và 9+ln²x: <b>−3÷(2(9+ln(2)²))</b>).`);
+cm(R`\sqrt[2016]x-1`,R`Gõ <b>(X^(1÷2016)−1)÷(X^(1÷2017)−1)</b>, CALC <b>X=1,0001</b> → 1,0005. So với <b>2017÷2016</b> = 1,000496.`);
+cm(R`e^{2x}-2x-1}{\sin^2x}`,R`Radian. Gõ <b>(e^(2X)−2X−1)÷sin(X)²</b>, CALC <b>X=0,001</b> → 2. Rồi 3m−1=2 ⇒ m=1.`);
+cm(R`e^{-2x}+e^{2x}-2}{2x^2}`,R`Gõ <b>(e^(−2X)+e^(2X)−2)÷(2X²)</b>, CALC <b>X=0,01</b> → 2. Rồi 2m=2 ⇒ m=1.`);
+cm(R`\left(\frac{\tan x}x\right)^{1/x^2}`,R`Radian. Gõ <b>(tan(X)÷X)^(1÷X²)</b>, CALC <b>X=0,05</b> → 1,396. So với <b>e^(1÷3)</b> = 1,3956.`);
+cm(R`\frac{\sqrt[3]{x-6}+2}`,R`Gõ <b>(∛(X−6)+2)÷(X³+8)</b>, CALC <b>X=−1,9999</b> → 0,00694. So với <b>1÷144</b> = 0,006944.`);
+cm(R`\frac{x^2}{\sqrt[5]{1+5x}-1-x}`,R`Gõ <b>X²÷((1+5X)^(1÷5)−1−X)</b>, CALC <b>X=0,001</b> → −0,5.`);
+cm(R`(\cos2x+x^2)^{\cot^3x}`,R`Radian. Gõ <b>(cos(2X)+X²)^(1÷tan(X)³)</b>, CALC <b>X=0,05</b> → ≈0 (rất nhỏ); thử X=0,02 còn nhỏ hơn: tiến về 0.`);
+cm(R`(\cos x+\sin^2x)^{\cot^2x}`,R`Radian. Gõ <b>(cos(X)+sin(X)²)^(1÷tan(X)²)</b>, CALC <b>X=0,01</b> → 1,6487. So với <b>√e</b> = 1,6487.`);
+cm(R`Maclaurin cấp 3 của $e^{2x}$`,R`<b>Thử đáp án bằng giá trị:</b> tính <b>e^(0,2)</b> = 1,22140. Tính từng đa thức tại x=0,1 (bỏ o): 1+0,2+0,02+(4/3)·0,001 = 1,22133 (gần nhất); đáp án 8/3 cho 1,22267 (lệch xa).`);
+cm(R`cấp 5 của $\arctan x$`,R`Tính <b>tan⁻¹(0,1)</b> = 0,0996687. Đa thức <b>0,1−0,1³÷3+0,1⁵÷5</b> = 0,0996687 ✓ (các đáp án sai lệch từ chữ số thứ 3–4).`);
+cm(R`cấp 5 của $x^2e^x$`,R`Tính <b>0,1²×e^0,1</b> = 0,0110517. Đa thức <b>0,1²+0,1³+0,1⁴÷2+0,1⁵÷6</b> = 0,0110517 ✓.`);
+cm(R`e^{2x}+x\cos3x`,R`Radian. Tính <b>e^(0,2)+0,1·cos(0,3)</b> = 1,3169. Thử từng đa thức tại x=0,1: đáp án đúng cho ≈1,3169; các đáp án sai dấu hoặc thiếu hằng số 1 cho số khác hẳn.`);
+cm(R`x^3+3x^2-2x+4`,R`Chọn h=1 (x=2): <b>f(2)=2³+3·2²−2·2+4</b> = 20. Đa thức theo h tại h=1: 6+7+6+1 = 20 ✓. Đáp án 6+7h+3h²+h³ ra 17 ✗.`);
+cm(R`P_3(x)=x-\frac{x^3}6`,R`Bấm <b>0,5^5÷5!</b> (5! là SHIFT x⁻¹ hoặc nhập 120) = 2,604×10⁻⁴, so với <b>1÷3840</b> = 2,604×10⁻⁴ ✓.`);
+cm(R`\frac{dx}{x^2-3x+2}`,R`<b>Kiểm tra nguyên hàm bằng đạo hàm:</b> bấm <b>d/dx(ln(abs((X−2)÷(X−1))), 3)</b> = 0,5, bằng 1÷(3²−9+2) = 0,5 ✓.`);
+cm(R`xe^{x^2}`,R`Bấm <b>d/dx(0,5e^(X²), 1)</b> = 2,718 = <b>1·e^1</b> ✓ (hàm gốc tại 1).`);
+cm(R`x\ln x\,dx`,R`Bấm <b>d/dx(X²÷2·ln(X)−X²÷4, 2)</b> = 1,386 = <b>2·ln2</b> ✓.`);
+cm(R`\int_0^1xe^xdx`,R`Bấm <b>∫(X·e^X, 0, 1)</b> = 1.`);
+cm(R`\sin^3x\,dx`,R`Radian. Bấm <b>∫(sin(X)^3, 0, π÷2)</b> = 0,6667 = 2/3.`);
+cm(R`\int_{\sqrt2}^{+\infty}`,R`Bấm <b>∫(1÷(X·√(X²−1)), √2, 1000)</b> ≈ 0,7845, tiến gần π/4 = 0,7854 (cận ∞ thay bằng 1000).`);
+cm(R`x^2+4x+9`,R`Bấm <b>∫(1÷(X²+4X+9), −1000, 1000)</b> ≈ 1,403 (hơi thấp hơn do cắt cận ở ±1000), so với <b>π÷√5</b> = 1,405.`);
+cm(R`\frac{\arctan x}{1+x^2}dx$.`,R`Radian. Bấm <b>∫(tan⁻¹(X)÷(1+X²), 0, 1000)</b> ≈ 1,232 (hơi thấp do cắt cận), so với <b>π²÷8</b> = 1,2337.`);
+cm(R`\int_e^{e^2}`,R`Cực điểm tại x=e: thay cận dưới bằng e+10⁻⁷. Bấm <b>∫(1÷(X·∛(ln(X)−1)), e+0,0000001, e²)</b> ≈ 1,4999 ≈ 3/2.`);
+cm(R`\int_1^2\frac{dx}{\sqrt[3]{(x-1)^2}}`,R`Thay cận dưới bằng 1+10⁻¹². Bấm <b>∫(1÷∛((X−1)²), 1,000000000001, 2)</b> ≈ 2,9997 ≈ 3.`);
+cm(R`\sqrt{6x-x^2-8}`,R`Bấm <b>∫(1÷√(6X−X²−8), 2+0,000000001, 4−0,000000001)</b> ≈ 3,1415 = π.`);
+cm(R`\int_0^{\ln2}`,R`Bấm <b>∫(1÷√(e^X−1), 0,0000000001, ln(2))</b> ≈ 1,5707 = π/2.`);
+cm(R`\int_0^e\frac{dx}{x(1+\ln^2x)}`,R`Cận 0 thay bằng 10⁻⁵⁰. Bấm <b>∫(1÷(X·(1+ln(X)²)), 1E−50, e)</b> ≈ 2,35, so với 3π/4 = 2,356 (đáp án gần nhất).`);
+cm(R`(2-x)\sqrt{1-x}`,R`Thay cận 1 bằng 1−10⁻¹². Bấm <b>∫(1÷((2−X)√(1−X)), 0, 0,999999999999)</b> ≈ 1,5707 = π/2.`);
+cm(R`Độ dài cung astroid`,R`Chọn a=1. Bấm <b>∫(3·sin(X)·cos(X), 0, π÷2)</b> = 1,5 ⇒ độ dài = 3a/2 (Radian).`);
+cm(R`Diện tích giới hạn bởi`,R`Bấm <b>∫(X−X², 0, 1)</b> = 0,1667 = 1/6.`);
+
 /* ===== ĐÚNG / SAI =====*/
-const T=[];const t=(c,s,v,e)=>T.push({c,s,v,e});
+const T=[];const t=(c,s,v,e)=>T.push({c,s:fx(s),v,e:fx(e)});
 t(1,R`Dãy hội tụ thì bị chặn.`,true,R`Đúng (định lý cơ bản).`);
 t(1,R`Dãy bị chặn thì hội tụ.`,false,R`Sai. Ví dụ $a_n=(-1)^n$ bị chặn nhưng phân kỳ.`);
 t(1,R`Dãy tăng và bị chặn trên thì hội tụ.`,true,R`Đúng: định lý Weierstrass về dãy đơn điệu bị chặn.`);
@@ -307,9 +379,9 @@ Diện tích giữa 2 đường: $\int_a^b|f-g|$. Độ dài cung $y=f(x)$: $\in
 /* ===== MẸO CASIO ===== */
 const CASIO=[
 ['Chế độ góc','SHIFT → SETUP → chọn <b>Radian</b> khi làm giới hạn, đạo hàm, tích phân lượng giác. Chỉ dùng Degree khi đề cho độ.'],
-['Kiểm tra giới hạn tại $x\\to a$','Nhập biểu thức theo biến <b>X</b> (ALPHA + )), bấm <b>CALC</b>, gán $X=a\\pm10^{-6}$ (ví dụ <b>0.000001</b>) và so sánh với đáp án. Làm cả hai phía ($a+10^{-6}$ và $a-10^{-6}$) để thấy giới hạn một phía.'],
+['Kiểm tra giới hạn tại $x\\to a$','Nhập biểu thức theo biến <b>X</b> (ALPHA + )), bấm <b>CALC</b>, gán $X=a\\pm10^{-6}$ (ví dụ <b>0.000001</b>; riêng hàm có $e^{1/x}$, $2^{1/x}$ dùng $X=\\pm0.01$ để khỏi tràn máy) và so sánh với đáp án. Làm cả hai phía ($a+10^{-6}$ và $a-10^{-6}$) để thấy giới hạn một phía.'],
 ['Giới hạn tại $\\infty$','CALC với $X=10^{6}$ hoặc $10^{8}$ ($+\\infty$), $X=-10^{6}$ ($-\\infty$). Không dùng số quá lớn ($10^{12}$ trở lên) vì máy làm tròn sai khi có hiệu hai số gần nhau.'],
-['Dạng $1^\\infty$ (ra $e^k$)','CALC với $X=10^{-5}$ ra số $S$. Bấm <b>ln(Ans)</b> được $k$. Vd ra $S\\approx0.6065$ thì $\\ln S\\approx-0.5$ nên đáp án $e^{-1/2}$. Đáp án dạng $e^k$: so sánh ngay.'],
+['Dạng $1^\\infty$ (ra $e^k$)','CALC với $X=0,001$ (đừng nhỏ hơn $10^{-4}$: máy mất chữ số) ra số $S$. Bấm <b>ln(Ans)</b> được $k$. Vd ra $S\\approx0.6065$ thì $\\ln S\\approx-0.5$ nên đáp án $e^{-1/2}$. Đáp án dạng $e^k$: so sánh ngay.'],
 ['Đạo hàm tại một điểm','Phím $\\frac{d}{dx}$ (SHIFT + ∫) nhập hàm và $x_0$. Dùng để: kiểm tra đạo hàm cấp 1, tìm hệ số góc tiếp tuyến, thử đáp án đạo hàm (so tại $x=0.5$ hoặc $x=2$). Không đáng tin cho đạo hàm cấp cao.'],
 ['Thử đáp án nhanh (mọi chương)','Với câu trắc nghiệm đạo hàm/nguyên hàm: lấy 1 giá trị $x$ cụ thể, tính vế đề bằng máy, tính từng đáp án bằng CALC, chọn khớp. Với nguyên hàm: đạo hàm đáp án bằng máy rồi so với hàm dưới dấu tích phân.'],
 ['Tích phân xác định','Phím ∫ nhập hàm và hai cận, ra giá trị gần đúng. Kiểm tra mọi đáp án như $\\frac{\\pi}{4},\\frac{3\\pi}{4},\\ln2$ bằng cách tính giá trị thập phân của đáp án rồi so.'],
@@ -340,16 +412,43 @@ const PLAN=[
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let prog=store.get('gt1_prog',{});   // Q index -> 0 sai / 1 đúng
 let tfp=store.get('gt1_tf',{});
-let read={},scrolls={},view='plan',qs={list:[],i:0,ans:null,mode:'all',ch:0,topic:'',done:false};
+let cst='',touched=false,read={},scrolls={},view='plan',qs={list:[],i:0,ans:null,mode:'all',ch:0,topic:'',done:false};
 const app=document.getElementById('app');
 const tabs=[['plan','Lộ trình'],['learn','Bài học'],['quiz','Trắc nghiệm'],['tf','Đúng – Sai'],['casio','Mẹo Casio'],['sheet','Công thức']];
 const nav=document.getElementById('nav');
 nav.innerHTML=tabs.map(([k,n])=>`<button data-k="${k}">${n}</button>`).join('');
 nav.onclick=e=>{const k=e.target.dataset.k;if(k)go(k)};
 function typeset(){try{if(window.renderMathInElement)renderMathInElement(app,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}}
-function go(k,extra){scrolls[view]=window.scrollY;view=k;if(extra)Object.assign(qs,extra);nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));render();window.scrollTo(0,0)}
-function stats(){const done=Object.keys(prog).length,ok=Object.values(prog).filter(v=>v==1).length;const tdone=Object.keys(tfp).length;const tot=Q.length+T.length;const d=done+tdone;document.getElementById('pb').style.width=(d/tot*100)+'%';document.getElementById('pt').textContent=`${d}/${tot} câu · đúng ${ok+Object.values(tfp).filter(v=>v==1).length}`}
-function save(){if(view!=='plan')store.set('gt1_last',{v:view});store.set('gt1_state',{view,qs:{list:qs.list,i:qs.i,ans:qs.ans,mode:qs.mode,ch:qs.ch,topic:qs.topic,built:qs.built,done:qs.done},tfs,read,scrolls,t:Date.now()})}
+function go(k,extra){touched=true;scrolls[view]=window.scrollY;view=k;if(extra)Object.assign(qs,extra);nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));render();window.scrollTo(0,0)}
+function stats(){const done=Object.keys(prog).length,ok=Object.values(prog).filter(v=>v==1).length;const tdone=Object.keys(tfp).length;const tot=Q.length+T.length;const d=done+tdone;document.getElementById('pb').style.width=(d/tot*100)+'%';document.getElementById('pt').textContent=`${d}/${tot} câu · đúng ${ok+Object.values(tfp).filter(v=>v==1).length}`+cst}
+function snapState(){return {view,qs:{list:qs.list,i:qs.i,ans:qs.ans,mode:qs.mode,ch:qs.ch,topic:qs.topic,built:qs.built,done:qs.done},tfs,read,scrolls,t:Date.now()}}
+let cloud=null,cloudReady=false,_cw,_cbusy=false;
+function save(){if(view!=='plan')store.set('gt1_last',{v:view});store.set('gt1_state',snapState());cloudSave()}
+function cloudSave(){if(!cloud||!cloudReady)return;clearTimeout(_cw);_cw=setTimeout(async()=>{if(_cbusy){cloudSave();return}_cbusy=true;try{await cloud.set({t:Date.now(),prog,tfp,s:JSON.stringify(snapState())});cst=' · ☁ đã lưu';}catch(e){cst=' · ☁ lưu lỗi';}_cbusy=false;stats()},1500)}
+async function cloudInit(){
+ try{
+  if(typeof claude==='undefined')throw 0;
+  const db=await claude.use('db'),user=await claude.use('user');
+  if(!db||!user)throw 0;
+  const id=await user.id();
+  cloud=db.doc('data/users/'+id+'/gt1');
+  const snap=await Promise.race([cloud.get(),new Promise((_,j)=>setTimeout(()=>j('t'),10000))]);
+  const d=snap.exists?snap.data():null;
+  if(d){
+   const ls=store.get('gt1_state',null);
+   const cloudNewer=!ls||(d.t||0)>(ls.t||0);
+   const mp=Object.assign({},cloudNewer?prog:d.prog||{},cloudNewer?(d.prog||{}):prog);
+   const mt=Object.assign({},cloudNewer?tfp:d.tfp||{},cloudNewer?(d.tfp||{}):tfp);
+   prog=mp;tfp=mt;store.set('gt1_prog',prog);store.set('gt1_tf',tfp);
+   if(cloudNewer&&!touched&&d.s){try{const s=JSON.parse(d.s);view=s.view||'plan';read=s.read||{};scrolls=s.scrolls||{};
+     if(s.qs&&Array.isArray(s.qs.list)&&s.qs.list.every(i=>Number.isInteger(i)&&i>=0&&i<Q.length))Object.assign(qs,s.qs);
+     if(s.tfs)Object.assign(tfs,s.tfs);
+     nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===view));render();setTimeout(()=>window.scrollTo(0,scrolls[view]||0),120)}catch(e){}}
+   else render();
+  }
+  cloudReady=true;cst=' · ☁ đã lưu';stats();cloudSave();
+ }catch(e){cst=' · chỉ lưu trên máy này';stats()}
+}
 let _st;window.addEventListener('scroll',()=>{scrolls[view]=window.scrollY;clearTimeout(_st);_st=setTimeout(save,400)});
 function render(){stats();({plan:rPlan,learn:rLearn,quiz:rQuiz,tf:rTF,casio:rCasio,sheet:rSheet})[view]();typeset();save()}
 function restore(){const s=store.get('gt1_state',null);if(!s)return false;
@@ -365,7 +464,7 @@ function rPlan(){
  const tp=[1,2,3,4].map(c=>{const ids=Q.map((x,i)=>x.c===c?i:-1).filter(i=>i>=0);const d=ids.filter(i=>i in prog).length;return `<div><b>${d}/${ids.length}</b>Chương ${c}</div>`}).join('');
  const dn=Object.keys(prog).length+Object.keys(tfp).length,rd=Object.keys(read).filter(k=>read[k]).length;
  const where={learn:'Bài học',quiz:'Trắc nghiệm'+(qs.list.length?' (câu '+Math.min(qs.i+1,qs.list.length)+'/'+qs.list.length+')':''),tf:'Đúng – Sai',casio:'Mẹo Casio',sheet:'Công thức'};
- app.innerHTML=(dn||rd?`<div class="card" style="border-color:var(--ac)"><b>Tiến độ được lưu tự động.</b> Đã làm ${dn} câu, học xong ${rd}/${L.length} bài. <div class="row" style="margin-top:8px"><button class="btn" onclick="resumeLast()">Tiếp tục đúng chỗ đang học</button></div></div>`:'')+`<div class="card"><h2>Kế hoạch ôn 2 tối</h2>
+ app.innerHTML=(dn||rd?`<div class="card" style="border-color:var(--ac)"><b>Tiến độ được lưu tự động</b> (trên máy và trong tài khoản Claude của bạn). Đã làm ${dn} câu, học xong ${rd}/${L.length} bài. <div class="row" style="margin-top:8px"><button class="btn" onclick="resumeLast()">Tiếp tục đúng chỗ đang học</button></div></div>`:'')+`<div class="card"><h2>Kế hoạch ôn 2 tối</h2>
  <p class="mut">Phạm vi: Chương 1 đến 4 (đề cương bài tập trắc nghiệm của bạn chỉ có chương 2, 3, 4; chương 5 chuỗi thuộc phần cuối kì nên bỏ qua). Dạng đề: trắc nghiệm lý thuyết, tính toán, đúng/sai. Nếu thầy cô nói giữa kì có cả chương 5 thì báo mình bổ sung.</p>
  <div class="stat">${tp}</div></div>
  <div class="tl">${PLAN.map(p=>`<div class="card"><h3 style="margin-top:0">${p[0]}</h3><table>${p[1].map(r=>`<tr><td style="white-space:nowrap">${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div>`).join('')}</div>
@@ -399,9 +498,9 @@ function rQuiz(){
  if(qs.done||qs.i>=qs.list.length){const ok=qs.list.filter(i=>prog[i]===1).length;app.innerHTML=head+`<div class="card"><h2>Xong lượt này</h2><p class="kq">Đúng ${ok}/${qs.list.length} câu.</p><div class="row"><button class="btn" onclick="qs.mode='wrong';buildList();render()">Làm lại câu sai</button><button class="btn g" onclick="buildList();render()">Làm lại từ đầu</button></div></div>`;return}
  const id=qs.list[qs.i],Z=Q[id],L2='ABCD';
  const o=Z.o.map((s,k)=>{let c='opt';if(qs.ans!==null){if(k===Z.a)c+=' ok';else if(k===qs.ans)c+=' no'}return `<button class="${c}" ${qs.ans!==null?'disabled':''} onclick="pick(${k})"><b>${L2[k]}</b><span>${s}</span></button>`}).join('');
- const ex=qs.ans!==null?`<div class="exp"><b>${qs.ans===Z.a?'✔ Chính xác':'✘ Chưa đúng, đáp án đúng là '+L2[Z.a]}</b><br>${Z.e}</div><div class="row" style="margin-top:12px"><button class="btn" onclick="qs.i++;qs.ans=null;render()">${qs.i+1<qs.list.length?'Câu tiếp':'Xem kết quả'}</button></div>`:'';
+ const ex=qs.ans!==null?`<div class="exp"><b>${qs.ans===Z.a?'✔ Chính xác':'✘ Chưa đúng, đáp án đúng là '+L2[Z.a]}</b><br>${Z.e}${Z.m?'<div style="margin-top:10px;padding:8px 12px;border-left:4px solid var(--ac);background:var(--card);border-radius:0 8px 8px 0"><b style="color:var(--ac)">🧮 Cách bấm máy:</b> '+Z.m+'</div>':''}</div><div class="row" style="margin-top:12px"><button class="btn" onclick="qs.i++;qs.ans=null;render()">${qs.i+1<qs.list.length?'Câu tiếp':'Xem kết quả'}</button></div>`:'';
  app.innerHTML=head+`<div class="card"><div class="row" style="justify-content:space-between"><span><span class="tag">Chương ${Z.c}</span><span class="tag">${Z.t}</span></span><span class="mut">Câu ${qs.i+1}/${qs.list.length}</span></div><p class="kq">${Z.s}</p>${o}${ex}</div>`}
-function pick(k){qs.ans=k;const id=qs.list[qs.i];prog[id]=(k===Q[id].a)?1:0;store.set('gt1_prog',prog);render()}
+function pick(k){touched=true;qs.ans=k;const id=qs.list[qs.i];prog[id]=(k===Q[id].a)?1:0;store.set('gt1_prog',prog);render()}
 
 let tfs={i:0,ans:null,ch:0};
 function rTF(){
@@ -413,7 +512,7 @@ function rTF(){
  const b=(v,l)=>{let c='opt';if(tfs.ans!==null){if(v===Z.v)c+=' ok';else if(v===tfs.ans)c+=' no'}return `<button class="${c}" ${tfs.ans!==null?'disabled':''} onclick="tfPick(${v})"><b></b><span>${l}</span></button>`};
  const ex=tfs.ans!==null?`<div class="exp"><b>${tfs.ans===Z.v?'✔ Chính xác':'✘ Chưa đúng. Phát biểu này '+(Z.v?'ĐÚNG':'SAI')}</b><br>${Z.e}</div><div class="row" style="margin-top:12px"><button class="btn" onclick="tfs.i++;tfs.ans=null;render()">Câu tiếp</button></div>`:'';
  app.innerHTML=head+`<div class="card"><div class="row" style="justify-content:space-between"><span class="tag">Chương ${Z.c}</span><span class="mut">Câu ${tfs.i+1}/${ids.length}</span></div><p class="kq">${Z.s}</p>${b(true,'Đúng')}${b(false,'Sai')}${ex}</div>`}
-function tfPick(v){tfs.ans=v;const id=T.indexOf(T.filter((x,i)=>(!tfs.ch||x.c===tfs.ch))[tfs.i]);tfp[id]=(v===T[id].v)?1:0;store.set('gt1_tf',tfp);render()}
+function tfPick(v){touched=true;tfs.ans=v;const id=T.indexOf(T.filter((x,i)=>(!tfs.ch||x.c===tfs.ch))[tfs.i]);tfp[id]=(v===T[id].v)?1:0;store.set('gt1_tf',tfp);render()}
 
 function rCasio(){app.innerHTML=`<div class="card"><h2>Mẹo bấm Casio (fx-570/580VN)</h2><p class="mut">Tên phím có thể khác chút tùy đời máy. Dùng để <b>kiểm tra</b> và <b>loại đáp án</b> cực nhanh, nhưng vẫn phải hiểu cách làm.</p></div>`+CASIO.map(c=>`<div class="card"><h3 style="margin-top:0">${c[0]}</h3><div>${c[1]}</div></div>`).join('')}
 
@@ -426,7 +525,7 @@ function rSheet(){app.innerHTML=`<div class="card"><h2>Công thức cần thuộ
 <h3>Suy rộng</h3>$\\int_1^\\infty x^{-p}$ hội tụ $p>1$ · $\\int_0^1x^{-p}$ hội tụ $p<1$ · $\\int^\\infty\\frac{dx}{x(\\ln x)^p}$ hội tụ $p>1$
 <h3>Ứng dụng</h3>$S=\\int|f-g|$ · $\\ell=\\int\\sqrt{1+y'^2}dx$ · $\\ell=\\int\\sqrt{x'^2+y'^2}dt$ · $V_{Ox}=\\pi\\int f^2$</div>`}
 
-window.addEventListener('load',()=>{const had=restore();nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===view));render();if(had)setTimeout(()=>window.scrollTo(0,scrolls[view]||0),120)});
+window.addEventListener('load',()=>{const had=restore();nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===view));render();if(had)setTimeout(()=>window.scrollTo(0,scrolls[view]||0),120);cloudInit()});
 </script>
 </body>
 </html>
